@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações | Arena+</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="LOGOARENA+PST.PNG" alt="LOGOARENA+PST" style="height:40px;vertical-align:middle;">
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Pesquisar na Arena+">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Comunidades</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> Chat</a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> Notificações</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <a href="#">
+                    <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Foto de perfil">
+                
+                </a>
+                <button class="publish-btn"><i class="fas fa-plus"></i> Publicar</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="left-sidebar">
+            <div class="sidebar-item profile-info">
+                <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Foto de perfil">
+                <h4>Xandela.xt</h4>
+                <p>@__ale_vm</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#"><i class="fas fa-user"></i> Perfil</a></li>
+                    <li><a href="#"><i class="fas fa-plus-circle"></i> Criar Publicação</a></li>
+                    <li><a href="#"><i class="fas fa-moon"></i> Alterar Tema</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-cog"></i> Configurações</a></li>
+                    <li><a href="#"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="settings-container">
+            <div class="settings-header">
+                <h2><i class="fas fa-cog"></i> Configurações da Conta</h2>
+            </div>
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>Editar Perfil</h3>
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="profile-name">Nome Completo</label><br>
+                            <input type="text" id="profile-name" value="Xandela.xt" style="margin-top:6px;width:100%;padding:8px;">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-username">Nome de Usuário</label><br>
+                            <input type="text" id="profile-username" value="@__ale_vm" style="margin-top:6px;width:100%;padding:8px;">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-bio">Biografia</label><br>
+                            <textarea id="profile-bio" rows="4" style="margin-top:6px;width:100%;padding:8px;">Esportista amador, apaixonado por esportes. #futebol #corrida</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-photo">Foto de Perfil</label><br>
+                            <input type="file" id="profile-photo" style="margin-top:6px;">
+                        </div>
+                        <button type="submit" class="save-btn" style="margin-top:16px;">Salvar Alterações</button>
+                    </form>
+                </div>
+
+                <hr class="divider">
+
+                <div class="settings-section">
+                    <h3>Segurança e Login</h3>
+                    <div class="setting-item">
+                        <span>Alterar Senha</span>
+                        <button class="action-btn">Alterar</button>
+                    </div>
+                    <div class="setting-item">
+                        <span>Autenticação de Dois Fatores</span>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="2fa-toggle">
+                            <label for="2fa-toggle"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="settings-section">
+                    <h3>Privacidade</h3>
+                    <div class="setting-item">
+                        <span>Quem pode ver minhas publicações?</span>
+                        <select>
+                            <option>Todos</option>
+                            <option>Apenas meus amigos</option>
+                            <option>Apenas eu</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <span>Permitir marcação em fotos</span>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="tagging-toggle" checked>
+                            <label for="tagging-toggle"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="settings-section">
+                    <h3>Notificações</h3>
+                    <div class="setting-item">
+                        <span>Notificações por e-mail</span>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="email-toggle" checked>
+                            <label for="email-toggle"></label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <span>Notificações push (no navegador)</span>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="push-toggle">
+                            <label for="push-toggle"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>

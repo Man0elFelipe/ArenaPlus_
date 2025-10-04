@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Usuário | Arena+</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" href="LOGOARENA+PST.PNG" type="image/x-icon">
+    <style>
+        /* Estilos específicos para a página de perfil */
+        .profile-container {
+            flex-grow: 1;
+            max-width: 800px;
+        }
+
+        .profile-header {
+            background-color: var(--card-bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-cover {
+            width: calc(100% + 40px);
+            height: 200px;
+            background-image: url('https://via.placeholder.com/800x200/B0B0B0/808080?text=Capa+do+Perfil');
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 0;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--card-bg-light);
+            margin-top: -75px;
+            z-index: 10;
+        }
+
+        .profile-info-details {
+            margin-top: 15px;
+        }
+
+        .profile-info-details h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info-details p {
+            color: var(--border-gray);
+            font-size: 16px;
+        }
+
+        .profile-bio {
+            margin-top: 15px;
+            font-size: 16px;
+            color: var(--text-dark);
+            max-width: 600px;
+        }
+
+        .profile-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .profile-actions button {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .profile-actions button:hover {
+            background-color: #0055a4;
+        }
+
+        .profile-actions .message-btn {
+            background-color: var(--border-gray);
+        }
+
+        .profile-actions .message-btn:hover {
+            background-color: #888;
+        }
+
+        .profile-nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--card-bg-light);
+            padding: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .profile-nav-item {
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s, background-color 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav-item:hover, .profile-nav-item.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .profile-content {
+            background-color: var(--card-bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .post {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .post-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .post-header h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .post-content p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .achievement-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .achievement-card i {
+            font-size: 24px;
+            color: var(--highlight-orange);
+        }
+
+        .community-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .community-item:last-child {
+            border-bottom: none;
+        }
+
+        .community-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .community-item h5 {
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="LOGOARENA+PST.PNG" alt="Logo Arena+" style="height:40px;vertical-align:middle;    ">
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Pesquisar na Arena+">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Comunidades</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> Chat</a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> Notificações</a></li>
+                </ul>   
+            </nav>
+            <div class="user-profile">
+                <a href="#">
+                    <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Foto de perfil">
+                    <span>Meu Perfil</span>
+                </a>
+                <button class="publish-btn"><i class="fas fa-plus"></i> Publicar</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="left-sidebar">
+            <div class="sidebar-item profile-info">
+                <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Foto de perfil">
+                <h4>Xandela.xt</h4>
+                <p>@__ale_vm</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#"><i class="fas fa-user"></i> Perfil</a></li>
+                    <li><a href="#"><i class="fas fa-plus-circle"></i> Criar Publicação</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Minhas Conquistas</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Configurações</a></li>
+                    <li><a href="#"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="profile-container">
+            <div class="profile-header">
+                <div class="profile-cover"></div>
+                <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Foto de Perfil" class="profile-photo">
+                <div class="profile-info-details">
+                    <h2>Xandela.xt</h2>
+                    <p>@__ale_vm</p>
+                </div>
+                <p class="profile-bio">
+                    Entusiasta de esportes, apaixonado por futebol, treino e desafios. Aqui eu compartilho minhas conquistas e a paixão pelo esporte!
+                </p>
+                <div class="profile-actions">
+                    <button class="edit-profile-btn" onclick="alert('Função de edição de perfil em breve!')">
+                        <i class="fas fa-user-edit"></i> Editar Perfil
+                </div>
+            </div>
+
+            <div class="profile-nav">
+                <div class="profile-nav-item active" data-tab="posts">Publicações</div>
+                <div class="profile-nav-item" data-tab="achievements">Conquistas</div>
+                <div class="profile-nav-item" data-tab="communities">Comunidades</div>
+            </div>
+
+            <div class="profile-content">
+                <!-- Conteúdo da aba de Publicações -->
+                <div id="posts" class="tab-content active">
+                    <div class="post">
+                        <div class="post-header">
+                            <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Foto do autor">
+                            <div>
+                                <h4>Xandela.xt</h4>
+                                <span>Há 2 horas</span>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>Mais um treino concluído com sucesso! 🏋️‍♂️ A força de vontade é o motor que nos leva mais longe. #treino #academia #foco</p>
+                        </div>
+                    </div>
+                    <div class="post">
+                        <div class="post-header">
+                            <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Foto do autor">
+                            <div>
+                                <h4>Xandela.xt</h4>
+                                <span>Há 1 dia</span>
+                            </div>
+                        </div>
+                             <div class="profile-content" style="bgcolor: var(--card-bg-light); padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);">
+                                 <p>Incrível a partida de hoje! Vamos por mais!! ⚽️ #futebol </p>
+                                 <img src="jogador-de-futebol-masculino-com-bola-no-campo-de-grama_23-2150821526.jpg" alt="Imagem do post" class="post-image" style="margin-top:10px;width:100%;border-radius:8px;"> 
+                             </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo da aba de Conquistas -->
+                <div id="achievements" class="tab-content">
+                    <div class="achievement-card">
+                        <i class="fas fa-medal"></i>
+                        <div>
+                            <h5>Conquista: Maratona de 10km</h5>
+                            <p>Completou uma corrida de 10km em tempo recorde.</p>
+                        </div>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <h5>Conquista: Mestre de Comunidade</h5>
+                            <p>Criou e moderou uma comunidade com mais de 1000 membros.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo da aba de Comunidades -->
+                <div id="communities" class="tab-content">
+                    <div class="community-item">
+                        <img src="https://via.placeholder.com/50" alt="Logo da comunidade">
+                        <div>
+                            <h5>Fãs de Basquete</h5>
+                            <p>12k membros</p>
+                        </div>
+                    </div>
+                    <div class="community-item">
+                        <img src="https://via.placeholder.com/50" alt="Logo da comunidade">
+                        <div>
+                            <h5>Grupo de Treino Funcional</h5>
+                            <p>5k membros</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="sidebar-section">
+                <h4>Comunidades sugeridas</h4>
+                <div class="community-card">
+                    <img src="Gemini_Generated_Image_kb5xt0kb5xt0kb5x.png" alt="Logo da comunidade">
+                    <div>
+                        <h5>Fãs de Basquete</h5>
+                        <p>12k membros</p>
+                    </div>
+                    <button>Seguir</button>
+                </div>
+                <div class="community-card">
+                    <img src="academia.png" alt="Logo da comunidade">
+                    <div>
+                        <h5>Muscle Gang</h5>
+                        <p> 5k membros</p>
+                    </div>
+                    <button>Seguir</button>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h4>Quem seguir</h4>
+                <div class="follow-card">
+                    <img src="g.png" alt="Foto do usuário">
+                    <div>
+                        <h5>Gpiloto </h5>
+                        <p>@_djvanjr </p>
+                    </div>
+                    <button>Seguir</button>
+                </div>
+                <div class="follow-card">
+                    <img src="Captura de tela 2025-09-23 214159.png" alt="Foto do usuário">
+                    <div>
+                        <h5>emerigoniok</h5>
+                        <p>@Emi_Rigoni</p>
+                    </div>
+                    <button>Seguir</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.profile-nav-item');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove a classe 'active' de todas as abas e conteúdos
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Adiciona a classe 'active' à aba e ao conteúdo clicados
+                    tab.classList.add('active');
+                    const targetTab = tab.getAttribute('data-tab');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        });
+    </script>
+    <script src="index.js"></script>
+</body>
+</html>
